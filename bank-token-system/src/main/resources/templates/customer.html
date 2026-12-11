@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankEase | Get Token</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <nav class="topbar">
+        <div class="brand"><span class="brand-mark">B</span> BankEase</div>
+        <div class="nav-links">
+            <a class="active" href="/customer">Customer</a>
+            <a href="/counter">Counter</a>
+            <a href="/display">Display</a>
+            <a href="/admin">Admin</a>
+        </div>
+    </nav>
+
+    <main class="hero-grid">
+        <section class="hero-copy">
+            <span class="eyebrow">SMART QUEUE MANAGEMENT</span>
+            <h1>Your time matters.<br><span>Skip the queue.</span></h1>
+            <p>Generate a digital token and relax while BankEase manages your place in the queue in real time.</p>
+            <div class="feature-row">
+                <div class="mini-feature">⚡ <span>Real-time<br>updates</span></div>
+                <div class="mini-feature">🔒 <span>Fair FIFO<br>queue</span></div>
+                <div class="mini-feature">🏦 <span>3 active<br>counters</span></div>
+            </div>
+        </section>
+
+        <section class="card form-card">
+            <div class="card-head">
+                <div>
+                    <span class="small-label">WELCOME</span>
+                    <h2>Get your token</h2>
+                </div>
+                <div class="live-dot"><i></i> LIVE</div>
+            </div>
+
+            <form id="tokenForm">
+                <label>Customer name</label>
+                <input id="customerName" type="text" placeholder="Enter your full name" required>
+
+                <label>Select service</label>
+                <select id="service" required>
+                    <option value="">Choose a service</option>
+                    <option>Cash Deposit</option>
+                    <option>Cash Withdrawal</option>
+                    <option>Account Opening</option>
+                    <option>Loan Enquiry</option>
+                    <option>Cheque / DD</option>
+                    <option>Customer Support</option>
+                </select>
+
+                <button class="primary-btn" type="submit">Generate Token <span>→</span></button>
+            </form>
+
+            <div id="result" class="token-result hidden">
+                <div class="result-label">YOUR TOKEN</div>
+                <div id="tokenNumber" class="big-token">101</div>
+                <div class="result-status"><span class="status-dot"></span> WAITING</div>
+                <p>Please watch the display screen for your counter number.</p>
+                <button class="secondary-btn" onclick="resetForm()">Get another token</button>
+            </div>
+            <div id="error" class="error-box hidden"></div>
+        </section>
+    </main>
+</div>
+<script src="/js/customer.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankEase | Counter</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <nav class="topbar">
+        <div class="brand"><span class="brand-mark">B</span> BankEase</div>
+        <div class="nav-links">
+            <a href="/customer">Customer</a><a class="active" href="/counter">Counter</a><a href="/display">Display</a><a href="/admin">Admin</a>
+        </div>
+    </nav>
+
+    <main class="page">
+        <div class="page-title">
+            <div><span class="eyebrow">STAFF PANEL</span><h1>Counter Console</h1><p>Call and complete customers from the waiting queue.</p></div>
+            <div class="connection"><span id="connectionDot"></span><span id="connectionText">Connecting...</span></div>
+        </div>
+
+        <div class="counter-tabs">
+            <button class="counter-tab active" data-counter="1">Counter 1</button>
+            <button class="counter-tab" data-counter="2">Counter 2</button>
+            <button class="counter-tab" data-counter="3">Counter 3</button>
+        </div>
+
+        <section class="dashboard-grid">
+            <div class="card current-card">
+                <div class="card-head"><div><span class="small-label">NOW SERVING</span><h2 id="counterTitle">Counter 1</h2></div><span class="pill processing">PROCESSING</span></div>
+                <div id="currentToken" class="display-token">—</div>
+                <div id="currentCustomer" class="current-customer">No active customer</div>
+                <div id="currentService" class="muted">Waiting for the next token</div>
+                <div class="button-row">
+                    <button id="nextBtn" class="primary-btn">Call Next Token <span>→</span></button>
+                    <button id="completeBtn" class="secondary-btn" disabled>✓ Complete</button>
+                </div>
+                <div id="counterError" class="error-box hidden"></div>
+            </div>
+
+            <div class="card queue-card">
+                <div class="card-head"><div><span class="small-label">LIVE QUEUE</span><h2>Waiting Customers</h2></div><span id="queueCount" class="count-badge">0</span></div>
+                <div id="queueList" class="queue-list"></div>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="/js/counter.js"></script>
+</body>
+</html>

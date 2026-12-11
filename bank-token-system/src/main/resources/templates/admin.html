@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankEase | Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <nav class="topbar">
+        <div class="brand"><span class="brand-mark">B</span> BankEase</div>
+        <div class="nav-links"><a href="/customer">Customer</a><a href="/counter">Counter</a><a href="/display">Display</a><a class="active" href="/admin">Admin</a></div>
+    </nav>
+    <main class="page">
+        <div class="page-title"><div><span class="eyebrow">OPERATIONS</span><h1>Queue Dashboard</h1><p>Live overview of token activity.</p></div></div>
+        <div class="stats-grid">
+            <div class="stat-card"><span>ALL TOKENS</span><strong id="total">0</strong></div>
+            <div class="stat-card"><span>WAITING</span><strong id="waiting">0</strong></div>
+            <div class="stat-card"><span>COMPLETED</span><strong id="completed">0</strong></div>
+        </div>
+        <section class="card table-card">
+            <div class="card-head"><div><span class="small-label">TOKEN LOG</span><h2>All customers</h2></div><button class="secondary-btn small" onclick="loadData()">↻ Refresh</button></div>
+            <div class="table-wrap">
+                <table><thead><tr><th>Token</th><th>Customer</th><th>Service</th><th>Status</th><th>Counter</th></tr></thead>
+                <tbody id="tokenTable"></tbody></table>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="/js/admin.js"></script>
+</body>
+</html>
